@@ -1,73 +1,56 @@
-# React + TypeScript + Vite
+# Big5News
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Fussball-Informationsplattform fuer die fuenf grossen europaeischen Ligen.
+Schulprojekt – Modul 294 «Frontend einer interaktiven Webapplikation realisieren».
 
-Currently, two official plugins are available:
+## Tech-Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 + TypeScript
+- Vite 6
+- TailwindCSS 4 (via `@tailwindcss/vite`)
+- React Router 7
+- API-Football als Datenquelle (via Vercel Serverless Proxy)
 
-## React Compiler
+## Lokale Entwicklung
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+# Abhaengigkeiten installieren
+npm install
 
-## Expanding the ESLint configuration
+# .env.local bearbeiten und API-Key eintragen
+# VITE_API_FOOTBALL_KEY=DEIN_KEY_HIER
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Dev-Server starten
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Deployment (Vercel)
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. Repository mit Vercel verbinden
+2. Umgebungsvariable `API_FOOTBALL_KEY` (OHNE `VITE_`-Praefix) in den Vercel-Einstellungen setzen
+3. Build-Befehl: `npm run build` / Root: `big5news/`
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Der API-Key wird serverseitig in den Vercel Serverless Functions (`/api/`) verwendet
+und ist nie im Frontend-Code oder im Git-Repository sichtbar.
+
+## Projektstruktur
+
 ```
+big5news/
+- api/            Vercel Serverless Functions (API-Proxy)
+- src/
+  - components/   Wiederverwendbare UI-Komponenten
+  - pages/        Seitenkomponenten (je Route eine Datei)
+  - hooks/        Custom React Hooks (Datenabruf + Fallback)
+  - types/        TypeScript-Typdefinitionen
+  - constants/    Liga-IDs und Farben
+  - data/         Statische Fallback-Daten
+- docs/           Testfaelle und Testprotokoll
+```
+
+## Abweichungen vom Konzept
+
+- Vereins-Logos als farbige Initialen-Kreise realisiert (kein Urheberrechtsproblem).
+- Transfers verwenden ausschliesslich Fallback-Daten (API-Limit schonen).
+- Form-Badges auf der Spiel-Detailseite sind exemplarisch generiert (keine echte API-Quelle ohne Zusatzendpunkt).
+- Tippspiel-Funktion ist vollstaendig ohne Supabase implementiert (lokaler State); Integration vorbereitet.

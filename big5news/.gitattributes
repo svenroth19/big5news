@@ -1,0 +1,7 @@
+# Einheitliche Zeilenenden fuer alle Textdateien (LF im Repo, CRLF lokal auf Windows)
+* text=auto
+*.ts   text eol=lf
+*.tsx  text eol=lf
+*.css  text eol=lf
+*.json text eol=lf
+*.md   text eol=lf
