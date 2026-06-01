@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+:root {
+  --color-primary: #0F172A;
+  --color-accent-green: #22C55E;
+  --color-accent-orange: #F59E0B;
+  --color-bg: #F8FAFC;
+  --color-card: #FFFFFF;
+  --color-text-secondary: #64748B;
+  --color-border: #E2E8F0;
+  --color-win: #16A34A;
+  --color-loss: #DC2626;
+  --color-draw: #6B7280;
+  --color-pl: #3D195B;
+  --color-laliga: #EE8707;
+  --color-bundesliga: #D20515;
+  --color-seriea: #008FD7;
+  --color-ligue1: #091C3E;
+}
+
+* {
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: #1E293B;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+ 
