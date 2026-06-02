@@ -53,11 +53,6 @@ export default function Tippspiel() {
   return (
     <main className="max-w-[1280px] mx-auto px-5 py-8 space-y-6">
 
-      {/* Info-Banner */}
-      <div className="bg-[#FEF3C7] border border-[#FDE68A] rounded-lg px-4 py-3 text-sm text-[#92400E]">
-        Diese Funktion ist eine optionale Erweiterung von Big5News.
-      </div>
-
       <h1 className="text-[32px] font-bold text-[#0F172A]">Tippspiel</h1>
 
       <div className="grid gap-6" style={{ gridTemplateColumns: '60fr 40fr' }}>

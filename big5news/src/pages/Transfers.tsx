@@ -61,7 +61,6 @@ export default function Transfers() {
         {/* Suchfeld */}
         <div className="relative">
           <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#94A3B8]">
-            &#128269;
           </span>
           <input
             type="text"

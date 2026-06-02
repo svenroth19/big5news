@@ -23,7 +23,6 @@ export default function Rangliste({ entries }: Props) {
             }`}
           >
             <span className="w-6 text-center text-sm font-semibold text-[#64748B]">
-              {e.rank <= 3 ? medals[e.rank - 1] : e.rank}
             </span>
             <div
               className="w-8 h-8 rounded-full bg-[#E2E8F0] flex items-center justify-center

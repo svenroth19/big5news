@@ -20,7 +20,7 @@ export default function Header() {
 
         {/* Navigation */}
         <nav className="flex items-center gap-8">
-          <NavLink to="/"          end  className={navLinkClass}>Ligen</NavLink>
+          <NavLink to="/"          end  className={navLinkClass}>Home</NavLink>
           <NavLink to="/transfers"      className={navLinkClass}>Transfers</NavLink>
           <NavLink to="/tippspiel"      className={navLinkClass}>Tippspiel</NavLink>
         </nav>
