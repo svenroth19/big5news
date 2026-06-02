@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 // Globale Fusszeile
 export default function Footer() {
   return (
@@ -6,7 +7,7 @@ export default function Footer() {
                       gap-4 text-xs text-[#64748B]">
         <span>Daten via API-Football</span>
         <span className="text-[#E2E8F0]">|</span>
-        <a href="#" className="hover:text-[#22C55E] transition-colors">Impressum</a>
+        <Link to="/impressum" className="hover:text-[#22C55E] transition-colors">Impressum</Link>
         <span className="text-[#E2E8F0]">|</span>
         <span>Big5News &copy; 2026</span>
       </div>

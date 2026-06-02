@@ -9,6 +9,7 @@ import Transfers from './pages/Transfers';
 import MatchDetail from './pages/MatchDetail';
 import Tippspiel from './pages/Tippspiel';
 import TippAbgeben from './pages/TippAbgeben';
+import Impressum from './pages/Impressum';
 
 // Scroll-to-top bei Seitenwechsel (keine Flimmer-Effekte)
 function ScrollToTop() {
@@ -30,6 +31,7 @@ function Layout() {
           <Route path="/match/:matchId"     element={<MatchDetail />} />
           <Route path="/tippspiel"          element={<Tippspiel />} />
           <Route path="/tippspiel/abgeben"  element={<TippAbgeben />} />
+          <Route path="/impressum"          element={<Impressum />} />
         </Routes>
       </div>
       <Footer />

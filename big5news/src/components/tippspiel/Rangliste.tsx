@@ -4,7 +4,6 @@ interface Props {
   entries: RanglisteEntry[];
 }
 
-const medals = ['🥇', '🥈', '🥉'];
 
 // Rangliste der Tippspiel-Teilnehmer
 export default function Rangliste({ entries }: Props) {
