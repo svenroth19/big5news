@@ -1,4 +1,12 @@
 import { NavLink } from 'react-router-dom';
+import { getSimulatedDate } from '../../constants/leagues';
+
+const simDate = getSimulatedDate();
+const simDateLabel = simDate.toLocaleDateString('de-CH', {
+  day: '2-digit',
+  month: 'long',
+  year: 'numeric',
+});
 
 // Globale Kopfzeile – sticky, 64px hoch
 export default function Header() {
@@ -25,12 +33,18 @@ export default function Header() {
           <NavLink to="/tippspiel"      className={navLinkClass}>Tippspiel</NavLink>
         </nav>
 
-        {/* Nutzer-Avatar */}
-        <div
-          className="w-8 h-8 rounded-full bg-[#22C55E] flex items-center justify-center
-                     text-[#0F172A] text-xs font-bold select-none"
-        >
-          MM
+        {/* Simulated date + avatar */}
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-1.5 text-xs text-[#94A3B8]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
+            {simDateLabel}
+          </div>
+          <div
+            className="w-8 h-8 rounded-full bg-[#22C55E] flex items-center justify-center
+                       text-[#0F172A] text-xs font-bold select-none"
+          >
+            MM
+          </div>
         </div>
       </div>
     </header>

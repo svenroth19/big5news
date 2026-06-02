@@ -1,6 +1,6 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
-import { LEAGUE_MAP } from '../constants/leagues';
+import { LEAGUE_MAP, AVAILABLE_SEASONS, DEFAULT_SEASON, seasonLabel } from '../constants/leagues';
 import { useStandings } from '../hooks/useStandings';
 import { useFixtures } from '../hooks/useFixtures';
 import SkeletonCard from '../components/ui/SkeletonCard';
@@ -26,8 +26,10 @@ export default function LeagueDetail() {
   const league = LEAGUE_MAP[id];
   const [activeTab, setActiveTab] = useState<Tab>('tabelle');
 
-  const { standings, loading: loadStandings, error: errStandings } = useStandings(id);
-  const { fixtures, loading: loadFixtures }                        = useFixtures(id, 15);
+  const [season, setSeason] = useState<number>(DEFAULT_SEASON);
+
+  const { standings, loading: loadStandings, isLive: standingsLive } = useStandings(id, season);
+  const { fixtures,  loading: loadFixtures }                         = useFixtures(id, 15, season);
 
   if (!league) {
     return (
@@ -62,12 +64,31 @@ export default function LeagueDetail() {
         >
           {league.shortName}
         </div>
-        <div>
-          <h1 className="text-[32px] font-bold text-[#0F172A] leading-none">{league.name}</h1>
-          <span className="inline-block mt-1 px-3 py-0.5 rounded-full bg-[#F1F5F9]
-                           text-xs font-medium text-[#64748B]">
-            Saison 2024/25
-          </span>
+        <div className="flex-1 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 className="text-[32px] font-bold text-[#0F172A] leading-none">{league.name}</h1>
+            <span className="inline-block mt-1 px-3 py-0.5 rounded-full bg-[#F1F5F9]
+                             text-xs font-medium text-[#64748B]">
+              Saison {seasonLabel(season)}
+            </span>
+          </div>
+
+          {/* Saison-Auswahl */}
+          <div className="flex gap-2">
+            {AVAILABLE_SEASONS.map((s) => (
+              <button
+                key={s}
+                onClick={() => setSeason(s)}
+                className="px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer"
+                style={season === s
+                  ? { backgroundColor: league.color, color: '#fff' }
+                  : { backgroundColor: '#F1F5F9', color: '#475569' }
+                }
+              >
+                {seasonLabel(s)}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -95,18 +116,17 @@ export default function LeagueDetail() {
 
           {/* Tabelle */}
           <div>
-            {errStandings && (
-              <div className="mb-3 px-4 py-2 bg-[#FEF3C7] text-[#92400E] rounded-lg text-sm">
-                {errStandings}
-              </div>
-            )}
             {loadStandings && standings.length === 0
               ? <SkeletonCard rows={20} />
               : (
                 <div className="bg-white rounded-xl border border-[#E2E8F0] overflow-hidden
                                 shadow-[0_4px_16px_rgba(0,0,0,0.06)]">
-                  {/* Tabellen-Header */}
                   <div className="h-1" style={{ backgroundColor: league.color }} />
+                  {!standingsLive && (
+                    <div className="px-4 py-1.5 bg-[#F8FAFC] border-b border-[#E2E8F0] text-right">
+                      <span className="text-[10px] text-[#94A3B8]">Beispieldaten</span>
+                    </div>
+                  )}
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="text-[#64748B] text-xs uppercase bg-[#F8FAFC] border-b border-[#E2E8F0]">
