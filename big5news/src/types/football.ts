@@ -1,4 +1,4 @@
-// Typen fuer die API-Football-Datenstruktur und interne Verwendung
+// Typen für die API-Football-Datenstruktur und interne Verwendung
 
 export interface League {
   id: number;
@@ -71,7 +71,7 @@ export interface Tipp {
   points?: number; // 3 = korrekt, 1 = Tendenz, 0 = falsch, undefined = ausstehend
 }
 
-// Ranglisten-Eintrag fuer das Tippspiel
+// Ranglisten-Eintrag für das Tippspiel
 export interface RanglisteEntry {
   rank: number;
   userId: string;

@@ -35,7 +35,7 @@ export default function LeagueSwitcher() {
               >
                 {league.shortName}
               </span>
-              {/* Liga-Name – auf Tablet nur Kuerzel */}
+              {/* Liga-Name – auf Tablet nur Kürzel */}
               <span className="hidden sm:inline truncate">{league.name}</span>
               <span className="sm:hidden">{league.shortName}</span>
             </button>

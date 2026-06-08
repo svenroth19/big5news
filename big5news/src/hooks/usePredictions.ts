@@ -53,7 +53,7 @@ export function usePredictions(match: MatchResult | null): UsePredictionsResult 
       } catch {
         // Fallback-Prognose berechnen
         setPrediction(calcPrediction(match));
-        setError('Prognose-API nicht verfuegbar – Schaetzung wird angezeigt.');
+        setError('Prognose-API nicht verfügbar – Schätzung wird angezeigt.');
       } finally {
         setLoading(false);
       }

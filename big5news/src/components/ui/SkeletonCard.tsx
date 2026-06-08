@@ -1,4 +1,4 @@
-// Platzhalter-Karte waehrend API-Daten geladen werden
+// Platzhalter-Karte während API-Daten geladen werden
 export default function SkeletonCard({ rows = 5 }: { rows?: number }) {
   return (
     <div className="bg-white rounded-xl border border-[#E2E8F0] p-4 space-y-3 animate-pulse">

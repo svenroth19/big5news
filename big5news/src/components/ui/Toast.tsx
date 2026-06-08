@@ -6,7 +6,7 @@ interface Props {
   duration?: number; // ms, Standard 3000
 }
 
-// Toast-Benachrichtigung – erscheint rechts oben fuer kurze Zeit
+// Toast-Benachrichtigung – erscheint rechts oben für kurze Zeit
 export default function Toast({ message, onClose, duration = 3000 }: Props) {
   useEffect(() => {
     const timer = setTimeout(onClose, duration);

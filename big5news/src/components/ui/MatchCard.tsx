@@ -8,7 +8,7 @@ interface Props {
   match: MatchResult;
 }
 
-// Klickbare Spielkarte – fuehrt zur Spiel-Detailseite
+// Klickbare Spielkarte – führt zur Spiel-Detailseite
 export default function MatchCard({ match }: Props) {
   const navigate = useNavigate();
   const league = LEAGUE_MAP[match.leagueId];

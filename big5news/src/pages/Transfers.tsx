@@ -25,7 +25,7 @@ export default function Transfers() {
       {/* Seitentitel */}
       <div>
         <h1 className="text-[32px] font-bold text-[#0F172A]">Transfers</h1>
-        <p className="text-sm text-[#64748B] mt-1">Aktuelle Transferbewegungen aus allen fuenf Ligen</p>
+        <p className="text-sm text-[#64748B] mt-1">Aktuelle Transferbewegungen aus allen fünf Ligen</p>
       </div>
 
       {/* Filterleiste – sticky */}

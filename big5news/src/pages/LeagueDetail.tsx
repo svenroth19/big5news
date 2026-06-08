@@ -43,7 +43,7 @@ export default function LeagueDetail() {
     { key: 'resultate',label: 'Resultate'},
   ];
 
-  // Spieltag-Gruppen fuer Resultate-Ansicht
+  // Spieltag-Gruppen für Resultate-Ansicht
   const matchdayGroups = fixtures.reduce<Record<number, typeof fixtures>>((acc, f) => {
     (acc[f.matchday] ??= []).push(f);
     return acc;

@@ -107,11 +107,11 @@ export default function MatchDetail() {
               <PrognosisBar label="Unentschieden" percent={prediction.drawPercent} color="#6B7280" />
               <PrognosisBar label="Auswärtssieg" percent={prediction.awayWinPercent} color="#94A3B8" />
               <p className="text-xs text-[#64748B] mt-2">
-                Prognose basierend auf den letzten fuenf Spielen, ohne Garantie.
+                Prognose basierend auf den letzten fünf Spielen, ohne Garantie.
               </p>
             </>
           ) : (
-            <p className="text-sm text-[#64748B]">Keine Prognose verfuegbar.</p>
+            <p className="text-sm text-[#64748B]">Keine Prognose verfügbar.</p>
           )}
         </div>
 
@@ -154,7 +154,7 @@ export default function MatchDetail() {
             <div
               className="w-16 h-16 rounded-full flex items-center justify-center
                          bg-[#E2E8F0] text-[#94A3B8] text-3xl cursor-not-allowed"
-              title="Highlights noch nicht verfuegbar"
+              title="Highlights noch nicht verfügbar"
             >
               &#9654;
             </div>

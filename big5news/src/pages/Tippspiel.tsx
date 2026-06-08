@@ -5,7 +5,7 @@ import { FALLBACK_FIXTURES } from '../data/fallback';
 import TippCard from '../components/tippspiel/TippCard';
 import Rangliste from '../components/tippspiel/Rangliste';
 
-// Beispiel-Tipps und Rangliste (wuerden bei echter Supabase-Integration aus DB kommen)
+// Beispiel-Tipps und Rangliste (würden bei echter Supabase-Integration aus DB kommen)
 const INITIAL_TIPPS: Tipp[] = [
   {
     id: 't1',
@@ -37,7 +37,7 @@ const RANGLISTE: RanglisteEntry[] = [
   { rank: 5, userId: 'u5', name: 'Nico Zimmermann', initials: 'NZ', tipps: 19, points: 41 },
 ];
 
-// Screen 5 (optional) – Tippspiel-Uebersicht mit eigenen Tipps und Rangliste
+// Screen 5 (optional) – Tippspiel-Übersicht mit eigenen Tipps und Rangliste
 export default function Tippspiel() {
   const navigate = useNavigate();
   const [tipps, setTipps] = useState<Tipp[]>(INITIAL_TIPPS);
@@ -82,13 +82,13 @@ export default function Tippspiel() {
         <Rangliste entries={RANGLISTE} />
       </div>
 
-      {/* Bestaetigungs-Modal fuer Tipp loeschen */}
+      {/* Bestätigungs-Modal für Tipp löschen */}
       {confirmDelete && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center">
           <div className="bg-white rounded-xl p-6 max-w-sm w-full mx-4 space-y-4">
-            <h3 className="font-semibold text-[#0F172A]">Tipp loeschen?</h3>
+            <h3 className="font-semibold text-[#0F172A]">Tipp löschen?</h3>
             <p className="text-sm text-[#64748B]">
-              Willst du diesen Tipp wirklich loeschen? Diese Aktion kann nicht rueckgaengig gemacht werden.
+              Willst du diesen Tipp wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.
             </p>
             <div className="flex gap-3">
               <button
@@ -103,7 +103,7 @@ export default function Tippspiel() {
                 className="flex-1 px-4 py-2 bg-[#DC2626] text-white rounded-lg text-sm
                            hover:bg-[#B91C1C] cursor-pointer"
               >
-                Loeschen
+                Löschen
               </button>
             </div>
           </div>

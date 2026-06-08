@@ -1,5 +1,5 @@
-// Statische Fallback-Daten fuer alle 5 Ligen.
-// Werden automatisch verwendet, wenn ein API-Call fehlschlaegt.
+// Statische Fallback-Daten für alle 5 Ligen.
+// Werden automatisch verwendet, wenn ein API-Call fehlschlägt.
 import type { StandingEntry, MatchResult, Transfer, Team } from '../types/football';
 
 // Hilfsfunktion: Team-Objekt erstellen
@@ -107,12 +107,12 @@ export const LL_STANDINGS: StandingEntry[] = [
 
 const BL_TEAMS = {
   bayer:     t(168, 'Bayer Leverkusen',   'Leverkusen',  'BL', '#E32221'),
-  bayern:    t(157, 'Bayern Muenchen',    'Bayern',      'BM', '#DC052D'),
+  bayern:    t(157, 'Bayern München',     'Bayern',      'BM', '#DC052D'),
   stuttgart: t(172, 'VfB Stuttgart',      'Stuttgart',   'VB', '#E32221'),
   dortmund:  t(165, 'Borussia Dortmund',  'Dortmund',    'BD', '#FDE100'),
   leipzig:   t(173, 'RB Leipzig',         'Leipzig',     'RB', '#DD0741'),
   frankfurt: t(169, 'Eintracht Frankfurt','Frankfurt',   'EF', '#E1000F'),
-  gladbach:  t(163, 'B. Moenchengladbach','Gladbach',    'BG', '#000000'),
+  gladbach:  t(163, 'B. Mönchengladbach', 'Gladbach',    'BG', '#000000'),
   heidenheim:t(680, 'Heidenheim',         'Heidenheim',  'HE', '#DA0916'),
   wolfsburg: t(161, 'VfL Wolfsburg',      'Wolfsburg',   'WO', '#65B32E'),
   werder:    t(162, 'Werder Bremen',      'Bremen',      'WB', '#1D9C4E'),
@@ -120,7 +120,7 @@ const BL_TEAMS = {
   augsburg:  t(170, 'FC Augsburg',        'Augsburg',    'FA', '#BA3733'),
   hoffenheim:t(167, 'TSG Hoffenheim',     'Hoffenheim',  'TH', '#1265A4'),
   mainz:     t(164, 'FSV Mainz 05',       'Mainz 05',    'FM', '#C3161C'),
-  cologne:   t(192, '1. FC Koeln',        'Koeln',       'FC', '#FC4F00'),
+  cologne:   t(192, '1. FC Köln',         'Köln',        'FC', '#FC4F00'),
   bochum:    t(176, 'VfL Bochum',         'Bochum',      'VB', '#004F9E'),
   union:     t(182, '1. FC Union Berlin', 'Union Berlin','UB', '#EB1923'),
   darmstadt: t(706, 'Darmstadt 98',       'Darmstadt',   'DA', '#0055A4'),
@@ -283,7 +283,7 @@ export const FALLBACK_FIXTURES: MatchResult[] = [
   m(61, 34, L1_TEAMS.brest,   1, L1_TEAMS.lorient,   1, '2025-05-25T20:00:00Z'),
 ];
 
-// Geplantes Topspiel (naechste Woche)
+// Geplantes Topspiel (nächste Woche)
 export const NEXT_TOPSPIEL: MatchResult = {
   id: 999,
   leagueId: 39,
@@ -301,17 +301,17 @@ export const NEXT_TOPSPIEL: MatchResult = {
 
 let transferId = 1;
 export const FALLBACK_TRANSFERS: Transfer[] = [
-  { id: transferId++, player: 'Kylian Mbappe',       position: 'Stuermer',     fromTeam: L1_TEAMS.psg,        toTeam: LL_TEAMS.madrid,    fee: 'Ablösefrei',  date: '2024-07-01', leagueId: 140 },
-  { id: transferId++, player: 'Lamine Yamal',         position: 'Fluegelstuermer', fromTeam: LL_TEAMS.barca,   toTeam: LL_TEAMS.barca,     fee: 'Eigengewächs',date: '2024-09-01', leagueId: 140 },
+  { id: transferId++, player: 'Kylian Mbappe',       position: 'Stürmer',     fromTeam: L1_TEAMS.psg,        toTeam: LL_TEAMS.madrid,    fee: 'Ablösefrei',  date: '2024-07-01', leagueId: 140 },
+  { id: transferId++, player: 'Lamine Yamal',         position: 'Flügelstürmer', fromTeam: LL_TEAMS.barca,   toTeam: LL_TEAMS.barca,     fee: 'Eigengewächs',date: '2024-09-01', leagueId: 140 },
   { id: transferId++, player: 'Archie Gray',          position: 'Mittelfeld',   fromTeam: { id: 1001, name: 'Leeds United', shortName: 'Leeds', initials: 'LU', color: '#FFCD00' }, toTeam: PL_TEAMS.tottenham, fee: '40 Mio. EUR', date: '2024-07-12', leagueId: 39 },
-  { id: transferId++, player: 'Jonathan David',       position: 'Stuermer',     fromTeam: L1_TEAMS.lille,      toTeam: SA_TEAMS.juve,      fee: 'Ablösefrei',  date: '2025-06-01', leagueId: 135 },
-  { id: transferId++, player: 'Viktor Gyokeres',      position: 'Stuermer',     fromTeam: { id: 1002, name: 'Sporting CP', shortName: 'Sporting', initials: 'SP', color: '#009900' }, toTeam: LL_TEAMS.madrid, fee: '75 Mio. EUR', date: '2025-06-15', leagueId: 140 },
+  { id: transferId++, player: 'Jonathan David',       position: 'Stürmer',     fromTeam: L1_TEAMS.lille,      toTeam: SA_TEAMS.juve,      fee: 'Ablösefrei',  date: '2025-06-01', leagueId: 135 },
+  { id: transferId++, player: 'Viktor Gyokeres',      position: 'Stürmer',     fromTeam: { id: 1002, name: 'Sporting CP', shortName: 'Sporting', initials: 'SP', color: '#009900' }, toTeam: LL_TEAMS.madrid, fee: '75 Mio. EUR', date: '2025-06-15', leagueId: 140 },
   { id: transferId++, player: 'Florian Wirtz',        position: 'Offensives Mittelfeld', fromTeam: BL_TEAMS.bayer, toTeam: BL_TEAMS.bayern, fee: '105 Mio. EUR',date: '2025-07-01', leagueId: 78 },
-  { id: transferId++, player: 'Goncalo Ramos',        position: 'Stuermer',     fromTeam: L1_TEAMS.psg,        toTeam: SA_TEAMS.napoli,    fee: '35 Mio. EUR', date: '2025-06-20', leagueId: 135 },
-  { id: transferId++, player: 'Alejandro Garnacho',   position: 'Fluegelstuermer', fromTeam: PL_TEAMS.manu,    toTeam: LL_TEAMS.atletico,  fee: '70 Mio. EUR', date: '2025-01-20', leagueId: 140 },
-  { id: transferId++, player: 'Mathys Tel',           position: 'Stuermer',     fromTeam: BL_TEAMS.bayern,     toTeam: PL_TEAMS.tottenham, fee: '55 Mio. EUR', date: '2025-01-31', leagueId: 39 },
-  { id: transferId++, player: 'Randal Kolo Muani',    position: 'Stuermer',     fromTeam: L1_TEAMS.psg,        toTeam: SA_TEAMS.juve,      fee: 'Leihe',       date: '2025-01-24', leagueId: 135 },
-  { id: transferId++, player: 'Marcus Rashford',      position: 'Fluegelstuermer', fromTeam: PL_TEAMS.manu,    toTeam: LL_TEAMS.barca,     fee: 'Leihe',       date: '2025-01-30', leagueId: 140 },
+  { id: transferId++, player: 'Goncalo Ramos',        position: 'Stürmer',     fromTeam: L1_TEAMS.psg,        toTeam: SA_TEAMS.napoli,    fee: '35 Mio. EUR', date: '2025-06-20', leagueId: 135 },
+  { id: transferId++, player: 'Alejandro Garnacho',   position: 'Flügelstürmer', fromTeam: PL_TEAMS.manu,    toTeam: LL_TEAMS.atletico,  fee: '70 Mio. EUR', date: '2025-01-20', leagueId: 140 },
+  { id: transferId++, player: 'Mathys Tel',           position: 'Stürmer',     fromTeam: BL_TEAMS.bayern,     toTeam: PL_TEAMS.tottenham, fee: '55 Mio. EUR', date: '2025-01-31', leagueId: 39 },
+  { id: transferId++, player: 'Randal Kolo Muani',    position: 'Stürmer',     fromTeam: L1_TEAMS.psg,        toTeam: SA_TEAMS.juve,      fee: 'Leihe',       date: '2025-01-24', leagueId: 135 },
+  { id: transferId++, player: 'Marcus Rashford',      position: 'Flügelstürmer', fromTeam: PL_TEAMS.manu,    toTeam: LL_TEAMS.barca,     fee: 'Leihe',       date: '2025-01-30', leagueId: 140 },
   { id: transferId++, player: 'Rayan Cherki',         position: 'Offensives Mittelfeld', fromTeam: L1_TEAMS.lyon, toTeam: BL_TEAMS.dortmund, fee: '25 Mio. EUR', date: '2025-07-01', leagueId: 78 },
 ];
 

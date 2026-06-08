@@ -1,6 +1,6 @@
 import type { League } from '../types/football';
 
-// Die fuenf grossen europaeischen Ligen mit ihren API-Football-IDs und Farben
+// Die fünf grossen europäischen Ligen mit ihren API-Football-IDs und Farben
 export const LEAGUES: League[] = [
   { id: 39,  name: 'Premier League', shortName: 'PL',  color: '#3D195B' },
   { id: 140, name: 'La Liga',        shortName: 'LL',  color: '#EE8707' },

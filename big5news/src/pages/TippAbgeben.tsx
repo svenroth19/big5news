@@ -12,7 +12,7 @@ const SCHNELLAUSWAHL = [
   { h: 0, a: 0 },
 ];
 
-// Screen 6 (optional) – Tipp fuer ein Spiel abgeben mit Stepper-Eingabe
+// Screen 6 (optional) – Tipp für ein Spiel abgeben mit Stepper-Eingabe
 export default function TippAbgeben() {
   const navigate = useNavigate();
   // Erstes Spiel als Demo-Match verwenden
@@ -106,7 +106,7 @@ export default function TippAbgeben() {
 
           <span className="text-2xl font-bold text-[#64748B]">:</span>
 
-          {/* Auswaerts */}
+          {/* Auswärts */}
           <div className="flex items-center gap-4">
             <button
               onClick={() => setAway((v) => Math.max(0, v - 1))}
@@ -146,7 +146,7 @@ export default function TippAbgeben() {
         </div>
 
         <p className="text-xs text-center text-[#64748B]">
-          Aenderungen sind bis zum Anpfiff moeglich.
+          Änderungen sind bis zum Anpfiff möglich.
         </p>
       </div>
 

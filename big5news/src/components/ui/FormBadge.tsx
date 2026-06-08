@@ -2,7 +2,7 @@ interface Props {
   result: 'W' | 'D' | 'L' | string;
 }
 
-// Einzelne Form-Badge (S=Gruen, U=Grau, N=Rot)
+// Einzelne Form-Badge (S=Grün, U=Grau, N=Rot)
 export default function FormBadge({ result }: Props) {
   const styles: Record<string, string> = {
     W: 'bg-[#16A34A] text-white',

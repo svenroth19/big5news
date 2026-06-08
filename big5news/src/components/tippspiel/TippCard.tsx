@@ -5,7 +5,7 @@ interface Props {
   onDelete: (id: string) => void;
 }
 
-// Karte fuer einen einzelnen Tipp (eigene Prognose + Ergebnis + Punkte)
+// Karte für einen einzelnen Tipp (eigene Prognose + Ergebnis + Punkte)
 export default function TippCard({ tipp, onDelete }: Props) {
   const isPending = tipp.match.status !== 'PLAYED';
 
@@ -41,13 +41,13 @@ export default function TippCard({ tipp, onDelete }: Props) {
         </span>
       )}
 
-      {/* Loeschen-Button – nur bei ausstehenden Spielen */}
+      {/* Löschen-Button – nur bei ausstehenden Spielen */}
       {isPending && (
         <button
           onClick={() => onDelete(tipp.id)}
           className="w-7 h-7 rounded-full bg-[#FEE2E2] text-[#DC2626] hover:bg-[#FECACA]
                      flex items-center justify-center text-sm transition-colors cursor-pointer"
-          title="Tipp loeschen"
+          title="Tipp löschen"
         >
           &#10005;
         </button>

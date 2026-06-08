@@ -4,7 +4,7 @@ import { FALLBACK_FIXTURES, FALLBACK_TRANSFERS, NEXT_TOPSPIEL } from '../data/fa
 import MatchCard from '../components/ui/MatchCard';
 import TransferCard from '../components/ui/TransferCard';
 
-// Screen 1 – Uebersichtsseite mit Statistik-Karten, Resultaten und Transfers
+// Screen 1 – Übersichtsseite mit Statistik-Karten, Resultaten und Transfers
 export default function Dashboard() {
   const navigate = useNavigate();
 
@@ -87,7 +87,7 @@ export default function Dashboard() {
                 <div className="px-2 py-2 space-y-1">
                   {fixtures.length > 0
                     ? fixtures.map((m) => <MatchCard key={m.id} match={m} />)
-                    : <p className="text-sm text-[#64748B] px-3 py-2">Keine Daten verfuegbar.</p>
+                    : <p className="text-sm text-[#64748B] px-3 py-2">Keine Daten verfügbar.</p>
                   }
                 </div>
               </div>
