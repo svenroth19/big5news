@@ -1,4 +1,4 @@
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useState } from 'react';
 import { LEAGUE_MAP, AVAILABLE_SEASONS, DEFAULT_SEASON, seasonLabel } from '../constants/leagues';
 import { useStandings } from '../hooks/useStandings';
@@ -16,12 +16,11 @@ function getRowAccent(rank: number): string {
   return 'transparent';
 }
 
-type Tab = 'tabelle' | 'resultate' | 'transfers' | 'vereine';
+type Tab = 'tabelle' | 'resultate';
 
 // Screen 2 – Ligadetailseite mit Tabelle und Resultaten
 export default function LeagueDetail() {
   const { leagueId } = useParams<{ leagueId: string }>();
-  const navigate = useNavigate();
   const id = parseInt(leagueId ?? '39');
   const league = LEAGUE_MAP[id];
   const [activeTab, setActiveTab] = useState<Tab>('tabelle');
@@ -42,8 +41,6 @@ export default function LeagueDetail() {
   const tabs: { key: Tab; label: string }[] = [
     { key: 'tabelle',  label: 'Tabelle'  },
     { key: 'resultate',label: 'Resultate'},
-    { key: 'transfers',label: 'Transfers'},
-    { key: 'vereine',  label: 'Vereine'  },
   ];
 
   // Spieltag-Gruppen fuer Resultate-Ansicht
@@ -238,19 +235,6 @@ export default function LeagueDetail() {
                 </div>
               </div>
             ))}
-        </div>
-      )}
-
-      {(activeTab === 'transfers' || activeTab === 'vereine') && (
-        <div className="text-center py-12 text-[#64748B]">
-          <p className="text-4xl mb-3">🔧</p>
-          <p>Dieser Bereich ist in einer nächsten Version verfügbar.</p>
-          <button
-            onClick={() => navigate('/transfers')}
-            className="mt-4 text-sm text-[#22C55E] hover:underline cursor-pointer"
-          >
-            Alle Transfers anzeigen →
-          </button>
         </div>
       )}
     </main>
