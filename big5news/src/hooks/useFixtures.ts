@@ -66,9 +66,9 @@ export function useFixtures(leagueId: number, last = 10, season = DEFAULT_SEASON
             homeScore: f.goals.home,
             awayScore: f.goals.away,
             date:      f.fixture.date,
-            status:    playedStatuses.has(f.fixture.status.short) ? 'PLAYED'
+            status:    (playedStatuses.has(f.fixture.status.short) ? 'PLAYED'
                      : liveStatuses.has(f.fixture.status.short)   ? 'LIVE'
-                     : 'SCHEDULED',
+                     : 'SCHEDULED') as MatchResult['status'],
             matchday:  f.league.round ? parseInt(f.league.round.replace(/\D/g, '')) : 0,
             stadium:   f.fixture.venue?.name ?? '',
             referee:   f.fixture.referee ?? '',
