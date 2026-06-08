@@ -78,7 +78,6 @@ export default function Transfers() {
         <p className="text-sm text-[#64748B]">Wird geladen...</p>
       ) : filtered.length === 0 ? (
         <div className="text-center py-12 text-[#64748B]">
-          <p className="text-3xl mb-2">&#128270;</p>
           <p>Keine Transfers gefunden.</p>
         </div>
       ) : (
